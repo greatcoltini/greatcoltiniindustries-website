@@ -7,6 +7,7 @@ import Icon from '../components/Icon.astro';
 import AppPreview from '../components/AppPreview.astro';
 import ProjectAvailability from '../components/ProjectAvailability.astro';
 import LatestUpdate from '../components/LatestUpdate.astro';
+import InProgressGames from '../components/InProgressGames.astro';
 import kingdomCover from '../assets/kingdom-td.jpg';
 import kingdomDraft from '../assets/screenshots/kingdom-td-2.jpg';
 import loneCover from '../assets/lone-survivors.png';
@@ -223,6 +224,7 @@ const apps = projects.filter((p) => p.data.category === 'apps');
         </div>
       </article>
     ))}
+    <InProgressGames after={games.length} />
   </section>
   <section
     class="apps-section scroll-section"

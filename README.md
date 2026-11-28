@@ -63,6 +63,10 @@ roadmap:
     status: planned
 ```
 
+## Games in progress
+
+Games in development that do not have a project page yet are listed in `src/lib/in-progress.ts`. They appear under the released games on the home page as numbered In development cards, with a link to the dev log. Each needs a `title`; add a one-line `summary` once there is something public to say. Remove the last entry and the block disappears. When a game has artwork and an overview, give it a Markdown file in `src/content/projects/` and take it off this list.
+
 Profile links for the About section and footer live in `src/lib/profiles.ts`; `npm run test:links` checks them with the project links.
 
 Social cards are generated from project titles and original artwork by `scripts/generate-social-images.mjs` during dev/build. The generated `public/social/` directory is ignored by Git; it is included in the published build. Each project has its own Open Graph and large Twitter preview.

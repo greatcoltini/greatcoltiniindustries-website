@@ -159,8 +159,11 @@ async function workshopNotes(id) {
   ];
   if (!notes.length) throw new Error(`${page}: no change notes found`);
   return notes.map(([, stamp, body]) => {
+    // A heading ends its line without a <br>, so break after block elements too.
     const lines = decode(
-      body.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ''),
+      body
+        .replace(/<br\s*\/?>|<\/(?:div|p|li|ul|ol|h[1-6]|blockquote)>/gi, '\n')
+        .replace(/<[^>]+>/g, ''),
     )
       .split('\n')
       .map(tidy)

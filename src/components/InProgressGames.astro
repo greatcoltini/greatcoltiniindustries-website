@@ -1,0 +1,160 @@
+---
+import Icon from './Icon.astro';
+import { inProgressGames } from '../lib/in-progress';
+interface Props {
+  /** How many games are featured above, so the numbering carries on. */
+  after: number;
+}
+const { after } = Astro.props;
+const number = (index: number) => String(after + index + 1).padStart(2, '0');
+---
+
+{inProgressGames.length > 0 && (
+  <section
+    class="in-progress scroll-reveal"
+    aria-labelledby="in-progress-title"
+  >
+    <header class="in-progress-opening">
+      <div>
+        <span class="eyebrow">IN PROGRESS</span>
+        <h3 class="big-type" id="in-progress-title">
+          On the workbench.
+        </h3>
+      </div>
+      <div class="in-progress-follow">
+        <p>
+          More games in development. Notes land in the dev log as they take
+          shape.
+        </p>
+        <a class="text-action" href="/devlog/" data-devlog-open>
+          Follow the dev log <Icon name="arrow" />
+        </a>
+      </div>
+    </header>
+    <ul class="in-progress-list">
+      {inProgressGames.map((game, index) => (
+        <li class="in-progress-card">
+          <span class="corner-number" aria-hidden="true">
+            {number(index)}
+          </span>
+          <span class="in-progress-status">
+            <span aria-hidden="true" />
+            IN DEVELOPMENT
+          </span>
+          <h4 class="big-type">{game.title}</h4>
+          {game.summary && <p>{game.summary}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .in-progress {
+    padding-top: 56px;
+    border-top: 1px solid var(--line);
+  }
+  .in-progress-opening {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px 40px;
+    margin-bottom: 56px;
+  }
+  .in-progress-opening h3 {
+    font-size: clamp(36px, 4.4vw, 56px);
+    margin: 14px 0 0;
+  }
+  .in-progress-follow {
+    max-width: 380px;
+  }
+  .in-progress-follow p {
+    font-size: 18px;
+    line-height: 1.45;
+    margin: 0 0 4px;
+  }
+  .in-progress-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 48px 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Dashed edges and a drafting grid: sketched, where the released games are solid. */
+  .in-progress-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 250px;
+    padding: 30px;
+    border: 2px dashed var(--ink);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(
+        color-mix(in srgb, var(--blue) 9%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--blue) 9%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 42px 42px;
+    background-position: -1px -1px;
+  }
+  .in-progress-status {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 9px;
+    background: #e3f684;
+    color: #171817;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+  }
+  .in-progress-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .in-progress-card h4 {
+    font-size: clamp(38px, 4.4vw, 58px);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .in-progress-card p {
+    max-width: 440px;
+    margin: 14px 0 0;
+    font-size: 18px;
+    color: var(--ink);
+  }
+  @media (max-width: 800px) {
+    .in-progress {
+      padding-top: 44px;
+    }
+    .in-progress-opening {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 46px;
+    }
+    .in-progress-list {
+      gap: 40px;
+    }
+    .in-progress-card {
+      min-height: 200px;
+      padding: 24px;
+    }
+  }
+  @media (max-width: 550px) {
+    .in-progress-status {
+      top: 16px;
+      right: 16px;
+    }
+  }
+</style>

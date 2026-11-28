@@ -285,3 +285,25 @@ test('buttons show a visible focus outline', async ({ page, browserName }) => {
   expect(outline).not.toBe(background);
   expect(outline).not.toBe('rgb(255, 255, 255)');
 });
+
+test('games in progress follow the released games', async ({ page }) => {
+  await page.goto('/');
+  const games = page.locator('#games');
+  await expect(games.locator('.in-progress-card h4')).toHaveText([
+    'Slot & Delve',
+    'Threshold',
+  ]);
+  // Numbering carries on from the featured games above.
+  await expect(games.locator('.in-progress-card .corner-number')).toHaveText([
+    '03',
+    '04',
+  ]);
+  await expect(games.locator('.in-progress-status').first()).toContainText(
+    'IN DEVELOPMENT',
+  );
+  // No project pages yet, so the cards themselves are not links.
+  await expect(games.locator('.in-progress-card a')).toHaveCount(0);
+  await expect(
+    games.getByRole('link', { name: 'Follow the dev log' }),
+  ).toHaveAttribute('href', '/devlog/');
+});
