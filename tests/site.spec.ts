@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 const routes = [
   '/',
+  '/projects/spin-and-delve/',
+  '/projects/the-last-dry-house/',
   '/projects/kingdom-td/',
   '/projects/lone-survivors/',
   '/devlog/',
@@ -98,7 +100,7 @@ test('works without JavaScript and with reduced motion', async ({
     .evaluateAll((links) => [
       ...new Set(links.map((link) => link.getAttribute('href')!.split('#')[0])),
     ]);
-  expect(projectLinks).toHaveLength(14);
+  expect(projectLinks).toHaveLength(16);
   expect(projectLinks).toEqual(
     expect.arrayContaining([
       '/projects/meccha-mcjannek-station/',
@@ -286,24 +288,63 @@ test('buttons show a visible focus outline', async ({ page, browserName }) => {
   expect(outline).not.toBe('rgb(255, 255, 255)');
 });
 
-test('games in progress follow the released games', async ({ page }) => {
+test('games in development lead the games section', async ({ page }) => {
   await page.goto('/');
   const games = page.locator('#games');
-  await expect(games.locator('.in-progress-card h4')).toHaveText([
-    'Slot & Delve',
-    'Threshold',
+  const features = games.locator('.game-feature');
+  await expect(features.locator('h3')).toHaveText([
+    'Spin & Delve',
+    'The Last Dry House',
+    'Kingdom TD',
+    'Lone Survivors',
   ]);
-  // Numbering carries on from the featured games above.
-  await expect(games.locator('.in-progress-card .corner-number')).toHaveText([
+  await expect(features.locator('.corner-number')).toHaveText([
+    '01',
+    '02',
     '03',
     '04',
   ]);
-  await expect(games.locator('.in-progress-status').first()).toContainText(
-    'IN DEVELOPMENT',
+  // The collage in the hero numbers its games the same way.
+  await expect(page.locator('.collage-kingdom .collage-label')).toContainText(
+    '03 / KINGDOM TD',
   );
-  // No project pages yet, so the cards themselves are not links.
-  await expect(games.locator('.in-progress-card a')).toHaveCount(0);
+  await expect(page.locator('.collage-lone .collage-label')).toContainText(
+    '04 / LONE SURVIVORS',
+  );
+  // Each feature has its own artwork and leads to its project page.
+  for (const [index, slug] of [
+    'spin-and-delve',
+    'the-last-dry-house',
+  ].entries()) {
+    const feature = features.nth(index);
+    await expect(feature.locator('.game-visual')).toHaveAttribute(
+      'href',
+      `/projects/${slug}/`,
+    );
+    const art = feature.locator('.game-visual img');
+    await art.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => art.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+  // Spin & Delve has no public store page yet, so it offers no store action.
   await expect(
-    games.getByRole('link', { name: 'Follow the dev log' }),
-  ).toHaveAttribute('href', '/devlog/');
+    features.nth(0).locator('.feature-actions a.button'),
+  ).toHaveCount(0);
+  await expect(features.nth(0)).toContainText('Coming soon');
+  await expect(
+    features.nth(1).getByRole('link', { name: 'Wishlist on Steam' }),
+  ).toHaveAttribute('href', /store\.steampowered\.com\/app\/5462010\//);
+  // Both have project pages now, so the list of games without one is empty and hidden.
+  await expect(games.locator('.in-progress')).toHaveCount(0);
+
+  await page.goto('/projects/spin-and-delve/');
+  await expect(page.locator('h1')).toHaveText('Spin & Delve');
+  await expect(page.locator('.closing-cta')).toHaveCount(0);
+  await page.goto('/projects/the-last-dry-house/');
+  await expect(
+    page
+      .locator('.closing-cta')
+      .getByRole('link', { name: /Wishlist on Steam/ }),
+  ).toHaveAttribute('href', /store\.steampowered\.com\/app\/5462010\//);
 });

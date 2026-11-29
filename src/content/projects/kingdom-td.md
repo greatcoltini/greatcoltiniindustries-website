@@ -5,7 +5,7 @@ category: games
 summary: Choose the enemies. Build the defense. Survive your decisions.
 artwork: ../../assets/kingdom-td.jpg
 artworkAlt: 'Kingdom TD cover: a mounted rider, defensive towers, and enemy cards under a stormy sky.'
-order: 1
+order: 3
 trailer: /media/kingdom-td-gameplay.mp4
 tech: [Godot, GDScript]
 features:

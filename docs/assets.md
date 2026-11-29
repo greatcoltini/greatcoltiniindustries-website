@@ -4,6 +4,8 @@ These files come from Colton’s existing project assets. They are used directly
 
 | Website asset           | Original project source                                                                             |
 | ----------------------- | --------------------------------------------------------------------------------------------------- |
+| the-last-dry-house.jpg  | Steam main capsule of The Last Dry House, app 5462010 (see below)                                   |
+| spin-and-delve.png      | Capture of the installed Spin & Delve build (see below)                                             |
 | kingdom-td.jpg          | godot-defenders/marketing/steam/upload/store_main_1232x706.jpg                                      |
 | kingdom-td-hero.png     | godot-defenders/marketing/steam/upload/library_hero_3840x1240.png                                   |
 | lone-survivors.png      | lone-survivors-ordered/lone-survivors-ordered/lone-survivors-new-logo/Main capsule LONE SUVIVOR.png |
@@ -19,13 +21,19 @@ These files come from Colton’s existing project assets. They are used directly
 
 The R.E.P.O. mod uses its published Thunderstore package icon, a 256×256 pixel-art Enderman face, retrieved unchanged on 2026-09-29 from https://ccdn.thunderstore.io/live/repository/icons/GreatColtini-MinecraftAdditions-1.0.7.png with Colton's approval. Thunderstore's package API lists the owner as GreatColtini. The project sets `pixelArt: true`, so the site and its social card enlarge it with hard pixel edges. The favicon and brand monogram use native vector/text styling. No generated mockup is used as page content.
 
+## Games in development (2026-11-28)
+
+The Last Dry House (the `threshold` repository) uses its published Steam art. The cover is the 1232×706 main capsule, retrieved unchanged from https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5462010/1582286f0393c197c5765f8db1253dcfd2152ebc/capsule_616x353_2x.jpg, and the gallery is the first six screenshots of the store page, recorded in `screenshot-sources.json`. Steam's app details listed the game as coming soon in 2027, for Windows, with GreatColtini Industries as developer and publisher. The page text is taken from the store page's own description and AI content disclosure, which says that some marketing materials and artwork are AI generated.
+
+Spin & Delve (the `slotmachine-rpg` repository, Steam app 5693580) had no public store page on 2026-11-28, so the site links to none and shows no price or date. Its capsule art was not available, so every image is a capture of the game itself: the Steam build installed on Colton's PC (version 0.1.0, files dated 2026-11-25) was served from its install folder and played from a new save in headless Chromium, at 1280×800 and 1.5× scale. `spin-and-delve.png` is the first gallery capture cropped to its two panels (1728×990, from 96 across and 100 down), with no other changes; the five gallery images are whole 1920×1200 frames. The page text comes from the store description and press fact sheet in the game's repository, including how the art was made.
+
 ## Dev log media
 
 Bluesky posts in the dev log show the first picture, video thumbnail, or link-card image of each post. `scripts/poll-updates.mjs` saves these unchanged to `src/assets/devlog/`, named after the post, and removes them once the post drops out of the newest twelve. It fetches Bluesky's feed thumbnail. If Bluesky's image CDN is unavailable, it fetches the original upload from the account's own server instead. Astro serves responsive WebP copies, so visitors never request Bluesky directly. Link cards to YouTube or Steam use the preview image Bluesky attached to the post.
 
 Anton and Source Sans 3 are self-hosted Fontsource packages, distributed under the SIL Open Font License. Their license files are included in the installed packages.
 
-The collection contains fourteen projects. Thirteen external destinations were verified: two Steam games, six Steam Workshop entries, MinecraftAdditions on Thunderstore, the three Valheim mods on Hexium, and Unofficial EpicLoot BountyAdditions on Thunderstore. Apps have no external actions until a public destination is verified. Private or unavailable GitHub repositories are not linked as public source; on 2026-10-04 every mod's repository was private.
+The collection contains sixteen projects: the fourteen described here, and the two games in development above, of which The Last Dry House links to its Steam page. For the first fourteen, thirteen external destinations were verified: two Steam games, six Steam Workshop entries, MinecraftAdditions on Thunderstore, the three Valheim mods on Hexium, and Unofficial EpicLoot BountyAdditions on Thunderstore. Apps have no external actions until a public destination is verified. Private or unavailable GitHub repositories are not linked as public source; on 2026-10-04 every mod's repository was private.
 
 The Kingdom TD homepage feature uses its original `kingdom-td.jpg` cover. The homepage collage uses the `kingdom-td-2.jpg` Steam screenshot instead, so the cover appears only once. The scrolling homepage additionally uses `lone-team.png` from `lone-survivors-ordered/lone-survivors-ordered/library-team.png`. These are original project assets, not generated substitutes. The small arrows are decorative SVG shapes; app homepage previews now use the authentic screenshots described below.
 
@@ -34,6 +42,7 @@ The Meccha Chameleon map previews come from `meccha-chameleon-repo-snow/build/pr
 Mod group headings use the games' original logos from Steam and Necesse's official website, stored locally in `src/assets/game-logos/`. Transparent outer margins are trimmed and images are resized without altering the wordmarks. The logos retain transparent backgrounds in both site themes and are plain headings. A separate text link below each logo opens the game’s verified Steam product page in a new tab. Screen-reader headings and text jump links retain the game names. Logos remain the property of their respective creators.
 
 Official asset sources (retrieved 2026-09-28):
+
 - Meccha Chameleon: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4704690/47ca71d0efd73bb9f7552e6d4076840a5a4b114b/logo_2x.png
 - R.E.P.O.: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3241660/0792bd657a88c95b72c337de40de3f80151557a1/logo_2x.png
 - Valheim: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/892970/1637482fa841381d2b9d7a88fe3dc4d9aee17485/logo_2x.png

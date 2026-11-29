@@ -2,15 +2,17 @@ import { mkdir, writeFile } from 'node:fs/promises';
 const folder = 'src/assets/screenshots';
 await mkdir(folder, { recursive: true });
 const collected = [];
+// Slug, Steam app, and how many of its store screenshots to keep (four unless given).
 const games = [
+  ['the-last-dry-house', '5462010', 6],
   ['kingdom-td', '4990780'],
   ['lone-survivors', '3629280'],
 ];
-for (const [slug, id] of games) {
+for (const [slug, id, count = 4] of games) {
   const json = await (
     await fetch(`https://store.steampowered.com/api/appdetails?appids=${id}`)
   ).json();
-  for (const [i, shot] of json[id].data.screenshots.slice(0, 4).entries()) {
+  for (const [i, shot] of json[id].data.screenshots.slice(0, count).entries()) {
     const url = shot.path_full;
     const filename = `${slug}-${i + 1}.jpg`;
     const response = await fetch(url);

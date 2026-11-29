@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 const galleries = [
+  ['spin-and-delve', 5],
+  ['the-last-dry-house', 6],
   ['kingdom-td', 4],
   ['lone-survivors', 4],
   ['boulderlog', 6],

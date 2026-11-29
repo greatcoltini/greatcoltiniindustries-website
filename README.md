@@ -65,7 +65,9 @@ roadmap:
 
 ## Games in progress
 
-Games in development that do not have a project page yet are listed in `src/lib/in-progress.ts`. They appear under the released games on the home page as numbered In development cards, with a link to the dev log. Each needs a `title`; add a one-line `summary` once there is something public to say. Remove the last entry and the block disappears. When a game has artwork and an overview, give it a Markdown file in `src/content/projects/` and take it off this list.
+Games in development that do not have a project page yet are listed in `src/lib/in-progress.ts`. They appear under the featured games on the home page as numbered In development cards, with a link to the dev log. Each needs a `title`; add a one-line `summary` once there is something public to say. While the list is empty, as it is now, the block is not shown. When a game has artwork and an overview, give it a Markdown file in `src/content/projects/` and take it off this list.
+
+Spin & Delve and The Last Dry House moved to project pages this way. A game in development is a project like any other: `order` puts it first in the Games section, and `availability` says Coming soon. The eyebrow, image caption and second paragraph of each home page feature are in the `features` map at the top of `src/pages/index.astro`, keyed by the project's filename; a game without an entry there still gets a feature from its own artwork and summary. Add a store link only once the store page is public.
 
 Profile links for the About section and footer live in `src/lib/profiles.ts`; `npm run test:links` checks them with the project links.
 

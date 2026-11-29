@@ -20,11 +20,75 @@ import { profiles } from '../lib/profiles';
 const projects = await projectsIn();
 const games = projects.filter((p) => p.data.category === 'games');
 const apps = projects.filter((p) => p.data.category === 'apps');
+// What each game's home page feature adds to its project data. A game without an
+// entry here still gets a feature, from its own artwork, title and summary.
+const features: Record<
+  string,
+  {
+    image?: ImageMetadata;
+    alt?: string;
+    caption: string;
+    eyebrow: string;
+    subtitle?: string;
+    blurb: string;
+  }
+> = {
+  'spin-and-delve': {
+    caption: 'PULL THE LEVER / SPIN & DELVE',
+    eyebrow: 'SPIN. GEAR UP. DELVE.',
+    blurb:
+      'A slot machine deals the gear, and your hero fights down the dungeon alone. It runs in a slim strip along the bottom of your desktop while you work.',
+  },
+  'the-last-dry-house': {
+    caption: 'WHO DO YOU LET IN? / THE LAST DRY HOUSE',
+    eyebrow: 'LISTEN. ASK. DECIDE.',
+    blurb:
+      'October 1999, and the dam has failed. Ask each stranger at your door anything you like, check their answers against the radio, and decide who sleeps under your roof.',
+  },
+  'kingdom-td': {
+    image: kingdomCover,
+    alt: 'Kingdom TD: Draft Your Demise cover art.',
+    caption: 'KINGDOM TD / DRAFT YOUR DEMISE',
+    eyebrow: 'DRAFT. BUILD. DEFEND.',
+    subtitle: 'Draft Your Demise',
+    blurb:
+      'The next wave starts with your choice. Draft the enemies, shape their route, and build a defense that can handle the consequences.',
+  },
+  'lone-survivors': {
+    image: loneTeam,
+    alt: 'Lone Survivors warrior, mage, and barbarian artwork.',
+    caption: 'MEET THE HORDE / LONE SURVIVORS',
+    eyebrow: 'SURVIVE. UPGRADE. GO AGAIN.',
+    blurb:
+      'Pick a class, find the upgrades that click, and take on a growing horde. There’s always another build to try.',
+  },
+};
+const gameFeatures = games.flatMap((project) => {
+  const feature = features[project.id];
+  const image = feature?.image ?? project.data.artwork;
+  if (!image) return [];
+  const name = project.data.shortTitle || project.data.title;
+  return {
+    project,
+    image,
+    alt: feature?.alt ?? project.data.artworkAlt,
+    caption: feature?.caption ?? name.toUpperCase(),
+    eyebrow: feature?.eyebrow ?? 'INDEPENDENT GAME',
+    subtitle: feature?.subtitle,
+    blurb: feature?.blurb,
+  };
+});
+// The collage labels carry the same numbers as the features below.
+const gameNumber = (id: string) =>
+  String(gameFeatures.findIndex((g) => g.project.id === id) + 1).padStart(
+    2,
+    '0',
+  );
 ---
 
 <Layout
   title="Home"
-  description="Games, apps, and mods by Colton Donkersgoed. Explore Kingdom TD, Lone Survivors, BoulderLog, Shelf & Score, and the things I make for the way I like to play."
+  description="Games, apps, and mods by Colton Donkersgoed. Explore Spin & Delve, The Last Dry House, Kingdom TD, Lone Survivors, BoulderLog, Shelf & Score, and the things I make for the way I like to play."
 >
   <section class="intro-section content-width" aria-labelledby="intro-title">
     <div class="intro-copy">
@@ -65,7 +129,7 @@ const apps = projects.filter((p) => p.data.category === 'apps');
           fetchpriority="high"
         />
         <span class="collage-label">
-          01 / KINGDOM TD <Icon name="arrow" />
+          {gameNumber('kingdom-td')} / KINGDOM TD <Icon name="arrow" />
         </span>
       </a>
       <a
@@ -82,7 +146,7 @@ const apps = projects.filter((p) => p.data.category === 'apps');
           loading="eager"
         />
         <span class="collage-label">
-          02 / LONE SURVIVORS <Icon name="arrow" />
+          {gameNumber('lone-survivors')} / LONE SURVIVORS <Icon name="arrow" />
         </span>
       </a>
       <a
@@ -153,78 +217,66 @@ const apps = projects.filter((p) => p.data.category === 'apps');
         <br /> The same “what if?” that gets me building.
       </p>
     </header>
-    {games.map((project, index) => (
-      <article
-        class:list={[
-          'game-feature',
-          'scroll-reveal',
-          { 'game-reverse': index === 1 },
-        ]}
-      >
-        <a
-          class="game-visual"
-          href={projectUrl(project)}
-          aria-label={`Explore ${project.data.title}`}
+    {gameFeatures.map(
+      ({ project, image, alt, caption, eyebrow, subtitle, blurb }, index) => (
+        <article
+          class:list={[
+            'game-feature',
+            'scroll-reveal',
+            { 'game-reverse': index % 2 === 1 },
+          ]}
         >
-          <Image
-            src={index === 0 ? kingdomCover : loneTeam}
-            alt={
-              index === 0
-                ? 'Kingdom TD: Draft Your Demise cover art.'
-                : 'Lone Survivors warrior, mage, and barbarian artwork.'
-            }
-            widths={[480, 800, 1200, 1600]}
-            sizes="(max-width: 800px) 92vw, 55vw"
-            format="webp"
-            loading="lazy"
-          />
-          <span class="image-caption">
-            {index === 0
-              ? 'KINGDOM TD / DRAFT YOUR DEMISE'
-              : 'MEET THE HORDE / LONE SURVIVORS'}
-            <Icon name="arrow" size={18} />
-          </span>
-          <span class="corner-number" aria-hidden="true">
-            0{index + 1}
-          </span>
-        </a>
-        <div class="game-copy">
-          <span class="eyebrow">
-            {index === 0
-              ? 'DRAFT. BUILD. DEFEND.'
-              : 'SURVIVE. UPGRADE. GO AGAIN.'}
-          </span>
-          <h3 class="big-type">
-            {project.data.shortTitle || project.data.title}
-          </h3>
-          {index === 0 && <p class="game-subtitle">Draft Your Demise</p>}
-          <ProjectAvailability project={project} />
-          <p class="feature-summary">{project.data.summary}</p>
-          <p>
-            {index === 0
-              ? 'The next wave starts with your choice. Draft the enemies, shape their route, and build a defense that can handle the consequences.'
-              : 'Pick a class, find the upgrades that click, and take on a growing horde. There’s always another build to try.'}
-          </p>
-          <div class="feature-actions">
-            {project.data.links.map((link) => (
-              <a class="button" href={link.url}>
-                {link.label}
-                <Icon name="external" size={18} />
+          <a
+            class="game-visual"
+            href={projectUrl(project)}
+            aria-label={`Explore ${project.data.title}`}
+          >
+            <Image
+              src={image}
+              alt={alt}
+              widths={[480, 800, 1200, 1600]}
+              sizes="(max-width: 800px) 92vw, 55vw"
+              format="webp"
+              loading="lazy"
+            />
+            <span class="image-caption">
+              {caption}
+              <Icon name="arrow" size={18} />
+            </span>
+            <span class="corner-number" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+          </a>
+          <div class="game-copy">
+            <span class="eyebrow">{eyebrow}</span>
+            <h3 class="big-type">
+              {project.data.shortTitle || project.data.title}
+            </h3>
+            {subtitle && <p class="game-subtitle">{subtitle}</p>}
+            <ProjectAvailability project={project} />
+            <p class="feature-summary">{project.data.summary}</p>
+            {blurb && <p>{blurb}</p>}
+            <div class="feature-actions">
+              {project.data.links.map((link) => (
+                <a class="button" href={link.url}>
+                  {link.label}
+                  <Icon name="external" size={18} />
+                </a>
+              ))}
+              <a
+                class="text-action"
+                href={projectUrl(project)}
+                aria-label={`About ${project.data.title}`}
+              >
+                Inside the project <Icon name="arrow" />
               </a>
-            ))}
-            <a
-              class="text-action"
-              href={projectUrl(project)}
-              aria-label={`About ${project.data.title}`}
-            >
-              Inside the project <Icon name="arrow" />
-            </a>
+            </div>
+            <p class="project-credit">{project.data.tech.join(' / ')}</p>
           </div>
-          <p class="project-credit">{project.data.tech.join(' / ')}</p>
-        </div>
-      </article>
-    ))}
-    <InProgressGames after={games.length} />
+        </article>
+      ),
+    )}
+    <InProgressGames after={gameFeatures.length} />
   </section>
   <section
     class="apps-section scroll-section"
