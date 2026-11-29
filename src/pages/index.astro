@@ -9,8 +9,8 @@ import ProjectAvailability from '../components/ProjectAvailability.astro';
 import LatestUpdate from '../components/LatestUpdate.astro';
 import InProgressGames from '../components/InProgressGames.astro';
 import kingdomCover from '../assets/kingdom-td.jpg';
-import kingdomDraft from '../assets/screenshots/kingdom-td-2.jpg';
-import loneCover from '../assets/lone-survivors.png';
+import spinMachine from '../assets/screenshots/spin-and-delve-2.png';
+import lastDryCover from '../assets/the-last-dry-house.jpg';
 import boulderWall from '../assets/boulderlog-wall.png';
 import shelfIcon from '../assets/shelf-and-score.png';
 
@@ -115,38 +115,40 @@ const gameNumber = (id: string) =>
     <div class="project-collage" aria-label="Explore my projects">
       <div class="collage-grid" aria-hidden="true"></div>
       <a
-        class="collage-piece collage-kingdom"
-        href="/projects/kingdom-td/"
-        aria-label="Explore Kingdom TD"
+        class="collage-piece collage-front"
+        href="/projects/spin-and-delve/"
+        aria-label="Explore Spin & Delve"
       >
         <Image
-          src={kingdomDraft}
-          alt="Kingdom TD enemy draft screen"
+          src={spinMachine}
+          alt="Spin & Delve slot machine paying out two lines"
           widths={[400, 640, 960]}
-          sizes="(max-width: 700px) 70vw, 42vw"
+          sizes="(max-width: 700px) 70vw, 40vw"
           format="webp"
           loading="eager"
           fetchpriority="high"
         />
         <span class="collage-label">
-          {gameNumber('kingdom-td')} / KINGDOM TD <Icon name="arrow" />
+          {gameNumber('spin-and-delve')} / SPIN &amp; DELVE{' '}
+          <Icon name="arrow" />
         </span>
       </a>
       <a
-        class="collage-piece collage-lone"
-        href="/projects/lone-survivors/"
-        aria-label="Explore Lone Survivors"
+        class="collage-piece collage-back"
+        href="/projects/the-last-dry-house/"
+        aria-label="Explore The Last Dry House"
       >
         <Image
-          src={loneCover}
-          alt="Lone Survivors"
+          src={lastDryCover}
+          alt="The Last Dry House"
           widths={[400, 640, 960]}
-          sizes="(max-width: 700px) 70vw, 40vw"
+          sizes="(max-width: 700px) 70vw, 42vw"
           format="webp"
           loading="eager"
         />
         <span class="collage-label">
-          {gameNumber('lone-survivors')} / LONE SURVIVORS <Icon name="arrow" />
+          {gameNumber('the-last-dry-house')} / THE LAST DRY HOUSE{' '}
+          <Icon name="arrow" />
         </span>
       </a>
       <a

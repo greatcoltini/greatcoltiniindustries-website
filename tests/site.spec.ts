@@ -117,7 +117,10 @@ test('works without JavaScript and with reduced motion', async ({
     await expect(page.locator('#' + name.toLowerCase())).toBeVisible();
   }
   await page
-    .getByRole('link', { name: 'Explore Kingdom TD', exact: true })
+    .getByRole('link', {
+      name: 'Explore Kingdom TD: Draft Your Demise',
+      exact: true,
+    })
     .click();
   // The hero action; the page also ends with it.
   await expect(
@@ -304,13 +307,23 @@ test('games in development lead the games section', async ({ page }) => {
     '03',
     '04',
   ]);
-  // The collage in the hero numbers its games the same way.
-  await expect(page.locator('.collage-kingdom .collage-label')).toContainText(
-    '03 / KINGDOM TD',
+  // The collage in the hero shows the same two games, with the same numbers.
+  const front = page.locator('.collage-front');
+  const back = page.locator('.collage-back');
+  await expect(front).toHaveAttribute('href', '/projects/spin-and-delve/');
+  await expect(front.locator('.collage-label')).toContainText(
+    '01 / SPIN & DELVE',
   );
-  await expect(page.locator('.collage-lone .collage-label')).toContainText(
-    '04 / LONE SURVIVORS',
+  await expect(back).toHaveAttribute('href', '/projects/the-last-dry-house/');
+  await expect(back.locator('.collage-label')).toContainText(
+    '02 / THE LAST DRY HOUSE',
   );
+  await expect(
+    page.locator('.project-collage a[href*="kingdom-td"]'),
+  ).toHaveCount(0);
+  await expect(
+    page.locator('.project-collage a[href*="lone-survivors"]'),
+  ).toHaveCount(0);
   // Each feature has its own artwork and leads to its project page.
   for (const [index, slug] of [
     'spin-and-delve',

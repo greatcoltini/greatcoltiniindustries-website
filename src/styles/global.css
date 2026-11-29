@@ -326,16 +326,16 @@ main:focus {
   width: 100%;
   height: auto;
 }
-.collage-kingdom {
-  width: 64%;
+.collage-back {
+  width: 60%;
   left: 1%;
   top: 0;
   --angle: -7deg;
   z-index: 2;
 }
-.collage-lone {
-  width: 72%;
-  left: 22%;
+.collage-front {
+  width: 68%;
+  left: 26%;
   bottom: 0;
   --angle: 4deg;
   z-index: 3;
@@ -1541,16 +1541,16 @@ main:focus {
   .project-collage {
     height: 390px;
   }
-  .collage-kingdom {
-    width: 64%;
+  .collage-back {
+    width: 60%;
     left: 1%;
     top: 0;
     --angle: -7deg;
     z-index: 2;
   }
-  .collage-lone {
-    width: 72%;
-    left: 22%;
+  .collage-front {
+    width: 68%;
+    left: 26%;
     bottom: 0;
     --angle: 4deg;
     z-index: 3;
@@ -1567,17 +1567,6 @@ main:focus {
   }
   .collage-label {
     padding: 5px 3px 1px;
-  }
-  /* The overlapping Lone Survivors card hides this label's usual spot. */
-  .collage-kingdom .collage-label {
-    position: absolute;
-    top: 0;
-    left: 0;
-    padding: 4px 8px;
-    background: var(--paper);
-  }
-  .collage-kingdom .collage-label svg {
-    display: none;
   }
   .margin-note {
     font-size: 18px;
@@ -1804,16 +1793,28 @@ main:focus {
     margin-top: 30px;
     margin-inline: 8px;
   }
-  .collage-kingdom {
-    width: 64%;
+  .collage-back {
+    width: 60%;
     left: 1%;
-    top: 0;
+    top: 22px;
     --angle: -7deg;
     z-index: 2;
   }
-  .collage-lone {
-    width: 72%;
-    left: 22%;
+  /* The front card covers this label's usual spot here, so it sits above its picture. */
+  .collage-back .collage-label {
+    position: absolute;
+    bottom: 100%;
+    left: -6px;
+    padding: 4px 8px 3px;
+    background: var(--paper);
+    white-space: nowrap;
+  }
+  .collage-back .collage-label svg {
+    display: none;
+  }
+  .collage-front {
+    width: 68%;
+    left: 26%;
     bottom: 0;
     --angle: 4deg;
     z-index: 3;

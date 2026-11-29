@@ -43,6 +43,38 @@ overview:
 availability:
   label: 'Coming soon · 2027'
   platform: 'Windows · Steam'
+updates:
+  - id: '2026-11-21-a-voice-for-every-stranger'
+    date: '2026-11-21'
+    title: 'A voice for every stranger'
+    changes:
+      - 'Every stranger now speaks in a voice of their own, and no two share one.'
+      - 'Each voice is synthesized on your PC, modeled on a short public-domain clip of a LibriVox reader. The readers are credited, and had no part in the game.'
+  - id: '2026-11-14-time-for-your-guests'
+    date: '2026-11-14'
+    title: 'More time for the guests inside'
+    changes:
+      - 'From night 2, you can ask a guest inside for the license they never showed you at the door.'
+      - 'After you let someone in, there is a quiet spell before the next stranger starts up the hill, so there is time to talk to the people inside.'
+      - 'The night after a guest is found drowned now opens by saying so: one of your guests did it.'
+      - 'The flashlight shines as often as you like, and the lamp oil meter is off the screen.'
+      - 'The wet footprints are bare feet now.'
+  - id: '2026-11-09-playtest-fixes'
+    date: '2026-11-09'
+    title: 'Fixes from the playtest'
+    changes:
+      - 'Continue brings back the same cast the run rolled, so a guest you vetted can’t come back as someone else.'
+      - 'On a slow machine the game now says so, and no longer cuts off a reply that is already being written.'
+      - 'The notebook, the end card and the radio fit a 1280×720 window.'
+      - 'You stay inside the house when the front door stands open.'
+  - id: '2026-10-25-dial-the-den-phone'
+    date: '2026-10-25'
+    title: 'Dial the den phone yourself'
+    changes:
+      - 'From night 3, pick up the den phone to a dial tone and a keypad, and dial the number a stranger gave you. It’s on their page in the notebook.'
+      - 'Once someone picks up, the call is a conversation like the one at the door: type or say what you want to ask, three questions a call.'
+      - 'At the door, you can only ask about radio news you wrote down in the notebook.'
+      - 'The suggested lines change with every line, and never offer something you’ve already said.'
 ---
 
 ## Development
