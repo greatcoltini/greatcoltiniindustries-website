@@ -7,8 +7,8 @@
         {
           "id": "workshop-1795195920",
           "date": "2026-11-20T17:32:00.000Z",
-          "title": "v1.3.0 — Necesse 1.3.3 updateUpdated for Necesse 1.3.3.",
-          "summary": "Works with the updated Necesse Power (v1.1.0).",
+          "title": "v1.3.0 — Necesse 1.3.3 update",
+          "summary": "Updated for Necesse 1.3.3. Works with the updated Necesse Power (v1.1.0).",
           "kind": "workshop",
           "url": "https://steamcommunity.com/sharedfiles/filedetails/changelog/3730900523#1795195920"
         },
@@ -61,8 +61,8 @@
         {
           "id": "workshop-1795201180",
           "date": "2026-11-20T18:59:40.000Z",
-          "title": "v1.3.0 — Necesse 1.3.3 updateUpdated for Necesse 1.3.3.",
-          "summary": "Fixed: upgrading a forge no longer moves finished bars into the input slots. Fuel, ingredients and output each stay in their own section.",
+          "title": "v1.3.0 — Necesse 1.3.3 update",
+          "summary": "Updated for Necesse 1.3.3. Fixed: upgrading a forge no longer moves finished bars into the input slots. Fuel, ingredients and output each stay in their own section.",
           "kind": "workshop",
           "url": "https://steamcommunity.com/sharedfiles/filedetails/changelog/3731042527#1795201180"
         },
@@ -261,8 +261,8 @@
         {
           "id": "workshop-1795196126",
           "date": "2026-11-20T17:35:26.000Z",
-          "title": "v1.1.0 — Necesse 1.3.3 updateUpdated for Necesse 1.3.3.",
-          "summary": "Fixed: vein mining now works in deep desert caves (copper, iron and gold in deep sandstone) and on ancient fossil ore. The config had the wrong IDs for these.",
+          "title": "v1.1.0 — Necesse 1.3.3 update",
+          "summary": "Updated for Necesse 1.3.3. Fixed: vein mining now works in deep desert caves (copper, iron and gold in deep sandstone) and on ancient fossil ore. The config had the wrong IDs for these.",
           "kind": "workshop",
           "url": "https://steamcommunity.com/sharedfiles/filedetails/changelog/3730263197#1795196126"
         },
@@ -391,6 +391,11 @@
           "url": "https://steamcommunity.com/sharedfiles/filedetails/changelog/3732508344#1779687788"
         }
       ]
+    },
+    "the-last-dry-house": {
+      "source": "steam-news",
+      "sourceUrl": "https://store.steampowered.com/news/app/5462010",
+      "entries": []
     }
   },
   "bluesky": {
