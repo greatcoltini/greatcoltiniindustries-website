@@ -7,6 +7,7 @@ import Icon from '../components/Icon.astro';
 import AppPreview from '../components/AppPreview.astro';
 import ProjectAvailability from '../components/ProjectAvailability.astro';
 import LatestUpdate from '../components/LatestUpdate.astro';
+import LeagueRank from '../components/LeagueRank.astro';
 import kingdomCover from '../assets/kingdom-td.jpg';
 import kingdomDraft from '../assets/screenshots/kingdom-td-2.jpg';
 import loneCover from '../assets/lone-survivors.png';
@@ -379,10 +380,19 @@ const apps = projects.filter((p) => p.data.category === 'apps');
           Built by
           <br /> <span>Colton.</span>
         </h2>
-        <span class="about-signoff" aria-hidden="true">
-          Still playing.
-          <br /> Still building.<span>→</span>
-        </span>
+        <p class="about-signoff" aria-hidden="true">
+          <span>
+            Still building.
+            <svg class="signoff-right" viewBox="0 0 100 40">
+              <path d="M3 24 94 17M74 4l20 13-16 17" />
+            </svg>
+          </span>
+          <span>Still playing.</span>
+          <svg class="signoff-down" viewBox="0 0 110 90">
+            <path d="M8 4C2 44 34 60 88 78M74 56l14 22-28 5" />
+          </svg>
+        </p>
+        <LeagueRank />
       </div>
       <div class="about-home-copy">
         <h3>Colton Donkersgoed</h3>

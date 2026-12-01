@@ -540,5 +540,52 @@
         }
       }
     ]
+  },
+  "league": {
+    "riotId": "LoneSurvivorsDev#002",
+    "region": "NA",
+    "solo": {
+      "tier": "MASTER",
+      "division": 1,
+      "lp": 734,
+      "wins": 386,
+      "losses": 348
+    },
+    "peak": {
+      "tier": "MASTER",
+      "division": 1,
+      "lp": 919
+    },
+    "cutoffs": {
+      "date": "2026-12-01",
+      "grandmaster": 1373,
+      "challenger": 1997
+    },
+    "history": [
+      {
+        "date": "2026-11-20",
+        "tier": "MASTER",
+        "division": 1,
+        "lp": 294
+      },
+      {
+        "date": "2026-11-23",
+        "tier": "MASTER",
+        "division": 1,
+        "lp": 620
+      },
+      {
+        "date": "2026-11-27",
+        "tier": "MASTER",
+        "division": 1,
+        "lp": 892
+      },
+      {
+        "date": "2026-11-30",
+        "tier": "MASTER",
+        "division": 1,
+        "lp": 734
+      }
+    ]
   }
 }

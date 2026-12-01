@@ -4,6 +4,7 @@
 // pages use Steam news, Workshop items use their change notes, and Thunderstore
 // packages use their changelog. The Bluesky handle comes from src/lib/profiles.ts;
 // each post's picture, video thumbnail, or link-card image is saved to src/assets/devlog/.
+// The League of Legends rank comes from OP.GG's public data server.
 import {
   existsSync,
   mkdirSync,
@@ -57,11 +58,18 @@ function summarize(lines, min = 80, max = 240) {
   return `${cut.replace(/\s+\S*$/, '')}…`;
 }
 
-async function get(url, as = 'json') {
+async function get(url, as = 'json', body) {
   for (let attempt = 1; ; attempt++) {
     try {
       const response = await fetch(url, {
-        headers: { 'user-agent': 'greatcoltiniindustries.com update poller' },
+        headers: {
+          'user-agent': 'greatcoltiniindustries.com update poller',
+          ...(body && {
+            'content-type': 'application/json',
+            accept: 'application/json, text/event-stream',
+          }),
+        },
+        ...(body && { method: 'POST', body: JSON.stringify(body) }),
         signal: AbortSignal.timeout(20000),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -335,6 +343,135 @@ async function blueskyPosts(handle) {
   return kept;
 }
 
+// OP.GG's answers are class definitions ("class TierInfo: tier,division,lp"), then
+// positional values: TierInfo("MASTER",1,734). Anything else is an error.
+function parseOpgg(text) {
+  const classes = new Map(
+    [...text.matchAll(/^class (\w+): (.+)$/gm)].map(([, name, fields]) => [
+      name,
+      fields.split(','),
+    ]),
+  );
+  const body = text.slice(text.indexOf('\n\n'));
+  const tokens =
+    body.match(/"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?|\w+|[()[\],]/g) ?? [];
+  let at = 0;
+  const list = (close) => {
+    const values = [];
+    while (tokens[at] !== close) {
+      values.push(value());
+      if (tokens[at] === ',') at++;
+      else if (tokens[at] !== close) throw new Error('unexpected OP.GG reply');
+    }
+    at++;
+    return values;
+  };
+  const value = () => {
+    const token = tokens[at++];
+    if (token === '[') return list(']');
+    if (classes.has(token) && tokens[at++] === '(') {
+      const values = list(')');
+      const fields = classes.get(token);
+      if (values.length !== fields.length)
+        throw new Error('unexpected OP.GG reply');
+      return Object.fromEntries(fields.map((field, i) => [field, values[i]]));
+    }
+    try {
+      return JSON.parse(token);
+    } catch {
+      throw new Error('unexpected OP.GG reply');
+    }
+  };
+  return value();
+}
+
+// OP.GG's public MCP server (github.com/opgginc/opgg-mcp) needs no key. It keeps only
+// a few LP readings, so each poll adds to the saved ones.
+async function leagueRank(region, gameName, tagLine, saved) {
+  const reply = await get('https://mcp-api.op.gg/mcp', 'json', {
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'tools/call',
+    params: {
+      name: 'lol_get_summoner_profile',
+      arguments: {
+        game_name: gameName,
+        tag_line: tagLine,
+        region,
+        desired_output_fields: [
+          'data.summoner.league_stats[].{game_type,win,lose}',
+          'data.summoner.league_stats[].tier_info.{division,lp,tier}',
+          'data.summoner.league_stats[].high_leagues[].{key,lp_threshold}',
+          'data.summoner.lp_histories[].created_at',
+          'data.summoner.lp_histories[].tier_info.{division,lp,tier}',
+          'data.summoner.current_season_high_tiers.rank_entries[].game_type',
+          'data.summoner.current_season_high_tiers.rank_entries[].high_rank_info.{division,lp,tier}',
+        ],
+      },
+    },
+  });
+  const text = reply.result?.content?.[0]?.text ?? '';
+  if (reply.error || reply.result?.isError)
+    throw new Error(`OP.GG error: ${JSON.stringify(reply).slice(0, 200)}`);
+  const summoner = parseOpgg(text)?.data?.summoner;
+  const isSolo = (entry) => entry.game_type === 'SOLORANKED';
+  const stats = summoner?.league_stats?.find(isSolo);
+  if (!stats) throw new Error('unexpected OP.GG reply: no Solo/Duo entry');
+  const account = { riotId: `${gameName}#${tagLine}`, region };
+  const standing = (info) => {
+    if (![info?.division, info?.lp].every(Number.isInteger))
+      throw new Error('unexpected OP.GG rank');
+    return { tier: info.tier, division: info.division, lp: info.lp };
+  };
+  if (!stats.tier_info?.tier) return account;
+
+  const solo = {
+    ...standing(stats.tier_info),
+    wins: stats.win ?? 0,
+    losses: stats.lose ?? 0,
+  };
+  const high = summoner.current_season_high_tiers?.rank_entries?.find(isSolo);
+  const peak = high?.high_rank_info?.tier
+    ? standing(high.high_rank_info)
+    : undefined;
+
+  // The cutoffs drift constantly; a daily refresh keeps the site from redeploying for them.
+  const today = new Date().toISOString().slice(0, 10);
+  const cutoff = (key) =>
+    stats.high_leagues?.find((entry) => entry.key === key)?.lp_threshold ??
+    undefined;
+  const cutoffs =
+    saved?.cutoffs?.date === today
+      ? saved.cutoffs
+      : {
+          date: today,
+          grandmaster: cutoff('GRANDMASTER'),
+          challenger: cutoff('CHALLENGER'),
+        };
+
+  // One reading per UTC day. OP.GG lists its own newest first and fills missing days.
+  const days = new Map(
+    (saved?.history ?? []).map(({ date, ...rest }) => [date, rest]),
+  );
+  for (const entry of summoner.lp_histories ?? []) {
+    const date = new Date(entry.created_at).toISOString().slice(0, 10);
+    if (!days.has(date) && entry.tier_info?.tier)
+      days.set(date, standing(entry.tier_info));
+  }
+  const inOrder = () => [...days].sort(([a], [b]) => a.localeCompare(b));
+  const newest = inOrder().at(-1)?.[1];
+  const current = standing(stats.tier_info);
+  if (JSON.stringify(newest) !== JSON.stringify(current))
+    days.set(today, current);
+  const oldest = new Date(Date.now() - 45 * 86400000)
+    .toISOString()
+    .slice(0, 10);
+  const history = inOrder()
+    .filter(([date]) => date >= oldest)
+    .map(([date, rest]) => ({ date, ...rest }));
+  return { ...account, solo, peak, cutoffs, history };
+}
+
 function sourceFor(url, project) {
   const steam = url.match(/store\.steampowered\.com\/app\/(\d+)/);
   if (steam)
@@ -400,9 +537,8 @@ for (const project of projects) {
 }
 
 let bluesky = previous.bluesky;
-const handle = readFileSync('src/lib/profiles.ts', 'utf8').match(
-  /bsky\.app\/profile\/([^'"/\s]+)/,
-)?.[1];
+const profiles = readFileSync('src/lib/profiles.ts', 'utf8');
+const handle = profiles.match(/bsky\.app\/profile\/([^'"/\s]+)/)?.[1];
 if (handle) {
   polled++;
   try {
@@ -414,9 +550,34 @@ if (handle) {
   }
 }
 
+let league;
+const account = profiles.match(
+  /op\.gg\/lol\/summoners\/([a-z]+)\/([^'"/\s]+)-([^'"/\s-]+)/,
+);
+if (account) {
+  polled++;
+  const region = account[1].toUpperCase();
+  const gameName = decodeURIComponent(account[2]);
+  const tagLine = decodeURIComponent(account[3]);
+  // Never show one account's rank under another's name.
+  const saved =
+    previous.league?.riotId === `${gameName}#${tagLine}` &&
+    previous.league.region === region
+      ? previous.league
+      : undefined;
+  try {
+    league = await leagueRank(region, gameName, tagLine, saved);
+    console.log(`league: ${league.solo?.tier ?? 'unranked'}`);
+  } catch (error) {
+    failed++;
+    league = saved;
+    console.warn(`league: kept previous rank (${error.message})`);
+  }
+}
+
 writeFileSync(
   out,
-  `${JSON.stringify({ projects: results, bluesky }, null, 2)}\n`,
+  `${JSON.stringify({ projects: results, bluesky, league }, null, 2)}\n`,
 );
 console.log(`Polled ${polled} sources, ${failed} failed.`);
 if (polled && failed === polled) process.exitCode = 1;
