@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { leagueRank } from '../lib/league';
+const league = leagueRank();
+const progress = league?.progress;
+const trend = league?.trend;
+---
+
+{league && (
+  <section
+    class="league-card"
+    aria-labelledby="league-title"
+    style={`--tier: ${league.color}; --next: ${progress?.color ?? league.color}`}
+  >
+    <header class="league-head">
+      <h3 id="league-title">League of Legends</h3>
+      <span>Solo/Duo · {league.region}</span>
+    </header>
+    <div class="league-summary">
+      {league.emblem && (
+        <Image
+          class="league-crest"
+          src={league.emblem}
+          width={240}
+          alt=""
+          loading="lazy"
+        />
+      )}
+      <p class="league-rank">
+        <strong>{league.rank}</strong>
+        <span>{league.lp} LP</span>
+      </p>
+      <p class="league-record">
+        <strong>{league.winRate}% win rate</strong>
+        <span>
+          {league.wins}W {league.losses}L
+        </span>
+      </p>
+    </div>
+    {progress && (
+      <div class="league-progress">
+        <div
+          class="league-bar"
+          role="progressbar"
+          aria-label={`Progress to ${progress.next}`}
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow={Math.round(progress.percent)}
+          aria-valuetext={`${progress.left} LP to ${progress.next}`}
+        >
+          <span style={`width: ${progress.percent.toFixed(1)}%`} />
+        </div>
+        <div class="league-ends">
+          <span>{progress.from}</span>
+          <strong>{progress.left} LP to go</strong>
+          <span>{progress.to}</span>
+        </div>
+      </div>
+    )}
+    {(trend || league.peak) && (
+      <div class="league-history">
+        <div class="league-history-head">
+          {trend && (
+            <span>
+              <strong>
+                {trend.change === 0
+                  ? 'Even'
+                  : `${trend.change > 0 ? '▲' : '▼'} ${Math.abs(trend.change)} LP`}
+              </strong>{' '}
+              since {trend.start}
+            </span>
+          )}
+          {league.peak && (
+            <span class="league-peak">Season peak: {league.peak}</span>
+          )}
+        </div>
+        {trend && (
+          <>
+            <div class="league-plot" aria-hidden="true">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polygon
+                  points={`${trend.first},100 ${trend.line} ${trend.last},100`}
+                />
+                <polyline points={trend.line} />
+              </svg>
+              {trend.points.map((point) => (
+                <span
+                  class:list={[
+                    'league-point',
+                    `league-${point.align}`,
+                    point.mark && `league-${point.mark}`,
+                    { 'league-current': point.current },
+                  ]}
+                  style={`left: ${point.from}%; width: ${point.width}%; --x: ${point.x}%; --y: ${point.y}%`}
+                >
+                  <i />
+                  {point.mark && <b>{point.label}</b>}
+                  <em>
+                    {point.label} · {point.date}
+                  </em>
+                </span>
+              ))}
+            </div>
+            <div class="league-dates">
+              <span>{trend.start}</span>
+              <span>{trend.end}</span>
+            </div>
+          </>
+        )}
+      </div>
+    )}
+    <a class="league-id" href={league.url}>
+      {league.riotId} on OP.GG
+      <Icon name="external" size={16} />
+    </a>
+    <p class="league-notice">
+      GreatColtini Industries was created under Riot Games' "Legal Jibber
+      Jabber" policy using assets owned by Riot Games. Riot Games does not
+      endorse or sponsor this project.
+    </p>
+  </section>
+)}

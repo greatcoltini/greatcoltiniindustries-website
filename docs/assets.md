@@ -48,6 +48,10 @@ Official asset sources (retrieved 2026-09-28):
 - Valheim: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/892970/1637482fa841381d2b9d7a88fe3dc4d9aee17485/logo_2x.png
 - Necesse: https://necesse-website.s3.eu-central-1.amazonaws.com/assets/necesse_logo.png
 
+## League of Legends emblems (2026-12-01)
+
+The ten ranked emblems in `src/assets/league/` are Riot Games' own, from the developer portal's https://static.developer.riotgames.com/docs/lol/ranked-emblems-latest.zip, retrieved with Colton's approval. Transparent margins are trimmed and the images reduced to at most 480px; nothing else is altered. They remain Riot's property. Riot's fan-content policy (https://www.riotgames.com/en/legal) requires the notice at the bottom of the rank card, so keep it while the emblems are used.
+
 ## Screenshot galleries (2026-09-28)
 
 - 27 original gameplay/UI images from the two Steam game listings and six Steam Workshop galleries. Exact public sources are recorded in `screenshot-sources.json`.

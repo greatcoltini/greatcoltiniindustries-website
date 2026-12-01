@@ -11,3 +11,9 @@ export const profiles = [
     url: 'https://bsky.app/profile/greatcoltiniinc.bsky.social',
   },
 ];
+
+// The League of Legends account on the About rank card. scripts/poll-updates.mjs
+// reads the region and Riot ID from this URL.
+export const leagueProfile = {
+  url: 'https://op.gg/lol/summoners/na/LoneSurvivorsDev-002',
+};
