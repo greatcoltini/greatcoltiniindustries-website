@@ -577,9 +577,9 @@
     "solo": {
       "tier": "MASTER",
       "division": 1,
-      "lp": 529,
-      "wins": 412,
-      "losses": 380
+      "lp": 554,
+      "wins": 415,
+      "losses": 382
     },
     "peak": {
       "tier": "MASTER",
@@ -686,7 +686,7 @@
         "date": "2026-12-09",
         "tier": "MASTER",
         "division": 1,
-        "lp": 529
+        "lp": 554
       }
     ]
   }
