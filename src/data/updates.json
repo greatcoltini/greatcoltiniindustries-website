@@ -402,6 +402,20 @@
     "handle": "greatcoltiniinc.bsky.social",
     "posts": [
       {
+        "id": "bsky-3n4pvkt2kes23",
+        "date": "2026-12-15T16:45:08.423Z",
+        "title": "I've been making an idle dungeon crawler that runs at the edge of your screen while you work.",
+        "summary": "A slot machine picks the gear. The hero goes down alone. The demo is out today, free: store.steampowered.com/app/5693580/",
+        "text": "I've been making an idle dungeon crawler that runs at the edge of your screen while you work. A slot machine picks the gear. The hero goes down alone. The demo is out today, free: store.steampowered.com/app/5693580/ (slight deviation from KingdomTD) #trailertuesday #idlegames #incremental",
+        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n4pvkt2kes23",
+        "media": {
+          "kind": "video",
+          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n4pvkt2kes23",
+          "alt": "",
+          "image": "bsky-3n4pvkt2kes23.jpg"
+        }
+      },
+      {
         "id": "bsky-3mx5rc2szak2b",
         "date": "2026-10-05T20:34:46.179Z",
         "title": "Big fan of Survivorslikes?",
@@ -553,20 +567,6 @@
           "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mgigzblr2k2m",
           "alt": "",
           "image": "bsky-3mgigzblr2k2m.jpg"
-        }
-      },
-      {
-        "id": "bsky-3mgav5md23s2e",
-        "date": "2026-03-04T18:13:33.266Z",
-        "title": "Haven't started your swarm killing journey in Lone Survivors?",
-        "summary": "Now is the perfect time! 10% off, and a competition to win $10! Check out the game below,",
-        "text": "Haven't started your swarm killing journey in Lone Survivors? Now is the perfect time! 10% off, and a competition to win $10! Check out the game below, store.steampowered.com/app/3629280/... #wishlistwednesday",
-        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mgav5md23s2e",
-        "media": {
-          "kind": "video",
-          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mgav5md23s2e",
-          "alt": "",
-          "image": "bsky-3mgav5md23s2e.jpg"
         }
       }
     ]
