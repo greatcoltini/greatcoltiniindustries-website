@@ -110,6 +110,14 @@
       "sourceUrl": "https://store.steampowered.com/news/app/3629280",
       "entries": [
         {
+          "id": "steam-1851729137134990",
+          "date": "2026-12-15T19:16:09.000Z",
+          "title": "My new game Spin & Delve has a free demo",
+          "summary": "Hey everyone, Colt here. Thanks for playing Lone Survivors! I've been working on something new: Spin & Delve, an idle dungeon crawler where a slot machine picks your hero's gear, and the hero fights down through the floors on their own.",
+          "kind": "news",
+          "url": "https://steamcommunity.com/games/3629280/announcements/detail/714546370169539208"
+        },
+        {
           "id": "steam-1847920302236476",
           "date": "2026-10-29T21:51:25.000Z",
           "title": "Shrines, Circles & Trials",
@@ -153,15 +161,6 @@
           "version": "1.2.11",
           "kind": "patch",
           "url": "https://steamcommunity.com/games/3629280/announcements/detail/701028593652729992"
-        },
-        {
-          "id": "steam-1840310314352466",
-          "date": "2026-08-10T20:08:57.000Z",
-          "title": "Queen Bee",
-          "summary": "Hello everyone, I'm here to welcome a new boss, new weapon, and a minor fix to the alchemy table (long-awaited...)",
-          "version": "1.2.10",
-          "kind": "patch",
-          "url": "https://steamcommunity.com/games/3629280/announcements/detail/684135653863065118"
         }
       ]
     },
@@ -577,9 +576,9 @@
     "solo": {
       "tier": "MASTER",
       "division": 1,
-      "lp": 799,
+      "lp": 768,
       "wins": 440,
-      "losses": 400
+      "losses": 401
     },
     "peak": {
       "tier": "MASTER",
@@ -587,9 +586,9 @@
       "lp": 919
     },
     "cutoffs": {
-      "date": "2026-12-15",
-      "grandmaster": 1420,
-      "challenger": 2039
+      "date": "2026-12-16",
+      "grandmaster": 1415,
+      "challenger": 2046
     },
     "history": [
       {
@@ -723,6 +722,12 @@
         "tier": "MASTER",
         "division": 1,
         "lp": 799
+      },
+      {
+        "date": "2026-12-16",
+        "tier": "MASTER",
+        "division": 1,
+        "lp": 768
       }
     ]
   }
