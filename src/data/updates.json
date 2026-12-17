@@ -401,6 +401,20 @@
     "handle": "greatcoltiniinc.bsky.social",
     "posts": [
       {
+        "id": "bsky-3n4suo2cio22l",
+        "date": "2026-12-16T21:07:02.160Z",
+        "title": "AI is doing your work anyway, so why not watch your hero grind in Spin & Delve?",
+        "summary": "store.steampowered.com/app/5693580/",
+        "text": "AI is doing your work anyway, so why not watch your hero grind in Spin & Delve? store.steampowered.com/app/5693580/",
+        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n4suo2cio22l",
+        "media": {
+          "kind": "video",
+          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n4suo2cio22l",
+          "alt": "",
+          "image": "bsky-3n4suo2cio22l.jpg"
+        }
+      },
+      {
         "id": "bsky-3n4pvkt2kes23",
         "date": "2026-12-15T16:45:08.423Z",
         "title": "I've been making an idle dungeon crawler that runs at the edge of your screen while you work.",
@@ -553,20 +567,6 @@
           "alt": "",
           "image": "bsky-3mhefbjab622d.jpg"
         }
-      },
-      {
-        "id": "bsky-3mgigzblr2k2m",
-        "date": "2026-03-07T18:21:53.322Z",
-        "title": "What's next for Lone Survivors?",
-        "summary": "1.1 is going to add over 45 new upgrades and achievements with class-based progression!",
-        "text": "What's next for Lone Survivors? 1.1 is going to add over 45 new upgrades and achievements with class-based progression! Take a look at one upgrade for the warrior, the Reflection Overdrive, sending out reflection projectiles for each enemy projectile blocked! #screenshotsaturday #indiegames",
-        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mgigzblr2k2m",
-        "media": {
-          "kind": "video",
-          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mgigzblr2k2m",
-          "alt": "",
-          "image": "bsky-3mgigzblr2k2m.jpg"
-        }
       }
     ]
   },
@@ -576,9 +576,9 @@
     "solo": {
       "tier": "MASTER",
       "division": 1,
-      "lp": 642,
-      "wins": 441,
-      "losses": 406
+      "lp": 609,
+      "wins": 442,
+      "losses": 408
     },
     "peak": {
       "tier": "MASTER",
@@ -586,9 +586,9 @@
       "lp": 919
     },
     "cutoffs": {
-      "date": "2026-12-16",
-      "grandmaster": 1415,
-      "challenger": 2046
+      "date": "2026-12-17",
+      "grandmaster": 1418,
+      "challenger": 2052
     },
     "history": [
       {
@@ -728,6 +728,12 @@
         "tier": "MASTER",
         "division": 1,
         "lp": 642
+      },
+      {
+        "date": "2026-12-17",
+        "tier": "MASTER",
+        "division": 1,
+        "lp": 609
       }
     ]
   }
