@@ -401,6 +401,20 @@
     "handle": "greatcoltiniinc.bsky.social",
     "posts": [
       {
+        "id": "bsky-3n4xmdvvg3k2i",
+        "date": "2026-12-18T18:21:30.750Z",
+        "title": "That meeting could've been an email.",
+        "summary": "Your hero has the dungeon covered in Spin & Delve. store.steampowered.com/app/5693580/",
+        "text": "That meeting could've been an email. Your hero has the dungeon covered in Spin & Delve. store.steampowered.com/app/5693580/ #idle #incremental #indiegames #idlegames #pixelart",
+        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n4xmdvvg3k2i",
+        "media": {
+          "kind": "video",
+          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n4xmdvvg3k2i",
+          "alt": "",
+          "image": "bsky-3n4xmdvvg3k2i.jpg"
+        }
+      },
+      {
         "id": "bsky-3n4v5udazuc2d",
         "date": "2026-12-17T18:56:56.029Z",
         "title": "Practice your art.",
@@ -552,20 +566,6 @@
           "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mhtqlwfxfk2h",
           "alt": "",
           "image": "bsky-3mhtqlwfxfk2h.jpg"
-        }
-      },
-      {
-        "id": "bsky-3mhmjvepodc2s",
-        "date": "2026-03-22T02:49:14.185Z",
-        "title": "Lone Survivors is still getting updates!",
-        "summary": "Coming March 27th is 1.1 with new bosses, achievements, upgrades, and more! Check out the Upgrade History - a new feature showing upgrades you took in a run - coming in 1.1!",
-        "text": "Lone Survivors is still getting updates! Coming March 27th is 1.1 with new bosses, achievements, upgrades, and more! Check out the Upgrade History - a new feature showing upgrades you took in a run - coming in 1.1! #gamedev #indiedev #godot",
-        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mhmjvepodc2s",
-        "media": {
-          "kind": "video",
-          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mhmjvepodc2s",
-          "alt": "",
-          "image": "bsky-3mhmjvepodc2s.jpg"
         }
       }
     ]
