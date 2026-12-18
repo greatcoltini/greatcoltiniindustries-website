@@ -401,6 +401,20 @@
     "handle": "greatcoltiniinc.bsky.social",
     "posts": [
       {
+        "id": "bsky-3n4v5udazuc2d",
+        "date": "2026-12-17T18:56:56.029Z",
+        "title": "Practice your art.",
+        "summary": "Your hero has the dungeon covered in Spin & Delve. store.steampowered.com/app/5693580/",
+        "text": "Practice your art. Your hero has the dungeon covered in Spin & Delve. store.steampowered.com/app/5693580/",
+        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n4v5udazuc2d",
+        "media": {
+          "kind": "video",
+          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n4v5udazuc2d",
+          "alt": "",
+          "image": "bsky-3n4v5udazuc2d.jpg"
+        }
+      },
+      {
         "id": "bsky-3n4suo2cio22l",
         "date": "2026-12-16T21:07:02.160Z",
         "title": "AI is doing your work anyway, so why not watch your hero grind in Spin & Delve?",
@@ -553,20 +567,6 @@
           "alt": "",
           "image": "bsky-3mhmjvepodc2s.jpg"
         }
-      },
-      {
-        "id": "bsky-3mhefbjab622d",
-        "date": "2026-03-18T21:05:14.954Z",
-        "title": "Never did I imagine that my game would have it's own fanart, but my friend made a BEAUTIFUL…",
-        "summary": "Check it out below!!!",
-        "text": "Never did I imagine that my game would have it's own fanart, but my friend made a BEAUTIFUL HAND-DRAWN picture capturing the experience of Lone Survivors!! Check it out below!!! #gamefanart #gameart",
-        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mhefbjab622d",
-        "media": {
-          "kind": "image",
-          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mhefbjab622d",
-          "alt": "",
-          "image": "bsky-3mhefbjab622d.jpg"
-        }
       }
     ]
   },
@@ -576,8 +576,8 @@
     "solo": {
       "tier": "MASTER",
       "division": 1,
-      "lp": 661,
-      "wins": 447,
+      "lp": 806,
+      "wins": 452,
       "losses": 412
     },
     "peak": {
@@ -586,9 +586,9 @@
       "lp": 919
     },
     "cutoffs": {
-      "date": "2026-12-17",
-      "grandmaster": 1418,
-      "challenger": 2052
+      "date": "2026-12-18",
+      "grandmaster": 1416,
+      "challenger": 2049
     },
     "history": [
       {
@@ -734,6 +734,12 @@
         "tier": "MASTER",
         "division": 1,
         "lp": 661
+      },
+      {
+        "date": "2026-12-18",
+        "tier": "MASTER",
+        "division": 1,
+        "lp": 806
       }
     ]
   }
