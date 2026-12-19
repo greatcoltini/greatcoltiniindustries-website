@@ -401,6 +401,20 @@
     "handle": "greatcoltiniinc.bsky.social",
     "posts": [
       {
+        "id": "bsky-3n522yqrphs25",
+        "date": "2026-12-19T17:49:01.891Z",
+        "title": "Did Robert Pattinson take your job?",
+        "summary": "Find another. Early retirement included. store.steampowered.com/app/5693580/",
+        "text": "Did Robert Pattinson take your job? Find another. Early retirement included. store.steampowered.com/app/5693580/ #idle #incremental #indiegames #idlegames #pixelart",
+        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n522yqrphs25",
+        "media": {
+          "kind": "video",
+          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n522yqrphs25",
+          "alt": "",
+          "image": "bsky-3n522yqrphs25.jpg"
+        }
+      },
+      {
         "id": "bsky-3n4xmdvvg3k2i",
         "date": "2026-12-18T18:21:30.750Z",
         "title": "That meeting could've been an email.",
@@ -552,20 +566,6 @@
           "href": "https://www.youtube.com/watch?v=JfrL29v8oNM",
           "title": "Lone Survivors: Patch 1.1 - The Grind",
           "image": "bsky-3mi37n6pypk2e.jpg"
-        }
-      },
-      {
-        "id": "bsky-3mhtqlwfxfk2h",
-        "date": "2026-03-24T23:37:51.559Z",
-        "title": "Another Competition?",
-        "summary": "Patch 1.1? FREE CONTENT? All of the above and more is coming this Friday with Patch 1.1 for Lone Survivors!",
-        "text": "Another Competition? Patch 1.1? FREE CONTENT? All of the above and more is coming this Friday with Patch 1.1 for Lone Survivors! Want more details? Check out the Steam announcement here: store.steampowered.com/news/app/362... #gamedev #indiegames #godot",
-        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mhtqlwfxfk2h",
-        "media": {
-          "kind": "video",
-          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mhtqlwfxfk2h",
-          "alt": "",
-          "image": "bsky-3mhtqlwfxfk2h.jpg"
         }
       }
     ]
