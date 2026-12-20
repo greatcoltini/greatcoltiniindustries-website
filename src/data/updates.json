@@ -401,6 +401,20 @@
     "handle": "greatcoltiniinc.bsky.social",
     "posts": [
       {
+        "id": "bsky-3n53mfw624s2s",
+        "date": "2026-12-20T08:33:17.095Z",
+        "title": "If GTA 6's Lucia was a candle.",
+        "summary": "Wick will appreciate this. store.steampowered.com/app/5693580/",
+        "text": "If GTA 6's Lucia was a candle. Wick will appreciate this. store.steampowered.com/app/5693580/ #GTA6 #idle #incremental #indiegames #pixelart",
+        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n53mfw624s2s",
+        "media": {
+          "kind": "video",
+          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n53mfw624s2s",
+          "alt": "",
+          "image": "bsky-3n53mfw624s2s.jpg"
+        }
+      },
+      {
         "id": "bsky-3n522yqrphs25",
         "date": "2026-12-19T17:49:01.891Z",
         "title": "Did Robert Pattinson take your job?",
@@ -553,20 +567,6 @@
           "alt": "",
           "image": "bsky-3mlz7k6fth22h.jpg"
         }
-      },
-      {
-        "id": "bsky-3mi37n6pypk2e",
-        "date": "2026-03-27T22:55:38.126Z",
-        "title": "Love Lone Survivors?",
-        "summary": "Want more Lone Survivors action? You can enjoy new content with Patch 1.1! Take a look at the trailer below, and play RIGHT NOW!",
-        "text": "Love Lone Survivors? Want more Lone Survivors action? You can enjoy new content with Patch 1.1! Take a look at the trailer below, and play RIGHT NOW! You can also compete in the Endless Volcano leaderboard competition! Rank 1 gets $10 CAD! #gamedev #steam #godot www.youtube.com/watch?v=JfrL...",
-        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mi37n6pypk2e",
-        "media": {
-          "kind": "link",
-          "href": "https://www.youtube.com/watch?v=JfrL29v8oNM",
-          "title": "Lone Survivors: Patch 1.1 - The Grind",
-          "image": "bsky-3mi37n6pypk2e.jpg"
-        }
       }
     ]
   },
@@ -576,9 +576,9 @@
     "solo": {
       "tier": "MASTER",
       "division": 1,
-      "lp": 767,
-      "wins": 456,
-      "losses": 417
+      "lp": 697,
+      "wins": 459,
+      "losses": 423
     },
     "peak": {
       "tier": "MASTER",
@@ -746,6 +746,12 @@
         "tier": "MASTER",
         "division": 1,
         "lp": 767
+      },
+      {
+        "date": "2026-12-20",
+        "tier": "MASTER",
+        "division": 1,
+        "lp": 697
       }
     ]
   }
