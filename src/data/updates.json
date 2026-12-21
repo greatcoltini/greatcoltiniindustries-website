@@ -401,6 +401,20 @@
     "handle": "greatcoltiniinc.bsky.social",
     "posts": [
       {
+        "id": "bsky-3n575nbacvs2k",
+        "date": "2026-12-21T18:19:36.411Z",
+        "title": "The theater when the Mad King finally falls.",
+        "summary": "store.steampowered.com/app/5693580/",
+        "text": "The theater when the Mad King finally falls. store.steampowered.com/app/5693580/ #idle #incremental #indiegames #pixelart",
+        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n575nbacvs2k",
+        "media": {
+          "kind": "video",
+          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n575nbacvs2k",
+          "alt": "",
+          "image": "bsky-3n575nbacvs2k.jpg"
+        }
+      },
+      {
         "id": "bsky-3n53mfw624s2s",
         "date": "2026-12-20T08:33:17.095Z",
         "title": "If GTA 6's Lucia was a candle.",
@@ -552,20 +566,6 @@
           "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3ms4eqx2cgk2l",
           "alt": "",
           "image": "bsky-3ms4eqx2cgk2l.jpg"
-        }
-      },
-      {
-        "id": "bsky-3mlz7k6fth22h",
-        "date": "2026-05-17T01:29:24.165Z",
-        "title": "Coming June 8th, you'll be able to FLEX on your enemies as the Pirate in Lone Survivors - Patch 1.2!",
-        "summary": "Take a look below!",
-        "text": "Coming June 8th, you'll be able to FLEX on your enemies as the Pirate in Lone Survivors - Patch 1.2! Take a look below! #indiedev #gamedev #screenshotsaturday",
-        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mlz7k6fth22h",
-        "media": {
-          "kind": "video",
-          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mlz7k6fth22h",
-          "alt": "",
-          "image": "bsky-3mlz7k6fth22h.jpg"
         }
       }
     ]
