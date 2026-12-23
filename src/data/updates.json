@@ -401,6 +401,20 @@
     "handle": "greatcoltiniinc.bsky.social",
     "posts": [
       {
+        "id": "bsky-3n5bsj22myk2r",
+        "date": "2026-12-22T19:38:22.719Z",
+        "title": "Everyone cheered when the Chandler burned down.",
+        "summary": "Except Wick. The Chandler made him. store.steampowered.com/app/5693580/",
+        "text": "Everyone cheered when the Chandler burned down. Except Wick. The Chandler made him. store.steampowered.com/app/5693580/ #idle #incremental #indiegames #pixelart",
+        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n5bsj22myk2r",
+        "media": {
+          "kind": "video",
+          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n5bsj22myk2r",
+          "alt": "",
+          "image": "bsky-3n5bsj22myk2r.jpg"
+        }
+      },
+      {
         "id": "bsky-3n575nbacvs2k",
         "date": "2026-12-21T18:19:36.411Z",
         "title": "The theater when the Mad King finally falls.",
@@ -553,20 +567,6 @@
           "title": "KingdomTD: Draft Your Demise – Build the Horde That Could Destroy You",
           "image": "bsky-3msbsb773ok2a.jpg"
         }
-      },
-      {
-        "id": "bsky-3ms4eqx2cgk2l",
-        "date": "2026-08-02T16:11:49.018Z",
-        "title": "I'm happy to announce I've opened my steam page for my second game, Kingdom TD: Draft Your Demise!",
-        "summary": "Pick more challenging enemies and combinations to increase your gold, but don't be too greedy - or you'll pay the price!",
-        "text": "I'm happy to announce I've opened my steam page for my second game, Kingdom TD: Draft Your Demise! Pick more challenging enemies and combinations to increase your gold, but don't be too greedy - or you'll pay the price! store.steampowered.com/app/4990780/... #indiedev #gamedev #towerdefense",
-        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3ms4eqx2cgk2l",
-        "media": {
-          "kind": "video",
-          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3ms4eqx2cgk2l",
-          "alt": "",
-          "image": "bsky-3ms4eqx2cgk2l.jpg"
-        }
       }
     ]
   },
@@ -576,9 +576,9 @@
     "solo": {
       "tier": "MASTER",
       "division": 1,
-      "lp": 718,
-      "wins": 464,
-      "losses": 427
+      "lp": 745,
+      "wins": 465,
+      "losses": 428
     },
     "peak": {
       "tier": "MASTER",
@@ -586,9 +586,9 @@
       "lp": 919
     },
     "cutoffs": {
-      "date": "2026-12-22",
-      "grandmaster": 1419,
-      "challenger": 2058
+      "date": "2026-12-23",
+      "grandmaster": 1423,
+      "challenger": 2068
     },
     "history": [
       {
@@ -764,6 +764,12 @@
         "tier": "MASTER",
         "division": 1,
         "lp": 718
+      },
+      {
+        "date": "2026-12-23",
+        "tier": "MASTER",
+        "division": 1,
+        "lp": 745
       }
     ]
   }
