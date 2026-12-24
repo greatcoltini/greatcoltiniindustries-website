@@ -69,12 +69,14 @@ test('home Latest strip opens the dev log', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Open dev log' }).click();
   await expect(page.getByRole('dialog', { name: /working on/i })).toBeVisible();
-  // Entry titles lead to the project page's changelog entry.
+  // Entry titles lead to the project page, or to Bluesky for a post that names no project.
   const href = await page
     .locator('#devlog-panel .devlog-title a')
     .first()
     .getAttribute('href');
-  expect(href).toMatch(/^\/projects\/[a-z0-9-]+\/(#update-[a-z0-9-]+)?$/);
+  expect(href).toMatch(
+    /^(\/projects\/[a-z0-9-]+\/(#update-[a-z0-9-]+)?|https:\/\/bsky\.app\/profile\/[^/]+\/post\/[a-z0-9]+)$/,
+  );
 });
 
 test('dev log works without JavaScript', async ({ browser }) => {

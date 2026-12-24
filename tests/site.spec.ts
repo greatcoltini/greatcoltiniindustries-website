@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 const routes = [
   '/',
   '/projects/spin-and-delve/',
+  '/projects/spin-and-delve/privacy/',
   '/projects/the-last-dry-house/',
   '/projects/kingdom-td/',
   '/projects/lone-survivors/',

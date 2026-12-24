@@ -90,6 +90,6 @@ updates:
 
 Spin & Delve is an idle dungeon crawler built in JavaScript, with an Electron shell that docks it as a strip along the bottom of the Windows desktop, above your other windows.
 
-The slot machine is a game mechanic. It pays out in gear and in-game gold. There is no real money in or out of the game, nothing to buy inside it, and no ads.
+The slot machine is a game mechanic. It pays out in gear and in-game gold. There is no real money in or out of the game, nothing to buy inside it, and no ads. What the optional leaderboard and Feedback button store is in the [privacy policy](/projects/spin-and-delve/privacy/).
 
 Most of the art was generated with an AI image tool from written briefs and then cut to pixel art by scripts, and the code and text were written with AI assistance. Some art still comes from free CC0 packs, by LuizMelo, Luis Zuno (ansimuz), the Dungeon Crawl Stone Soup team and karsiori. The music was made with an AI music tool, and the sound effects are synthesised by the game's own code.

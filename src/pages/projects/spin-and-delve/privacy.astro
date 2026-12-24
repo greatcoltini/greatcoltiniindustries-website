@@ -1,0 +1,27 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { Content } from '../../../legal/spin-and-delve-privacy.md';
+---
+
+<Layout
+  title="Spin & Delve privacy policy"
+  description="What Spin & Delve stores about you on Steam, itch.io and Android, who can see it, and how to delete it."
+  active="games"
+  socialImage="/social/spin-and-delve.jpg"
+  socialImageAlt="Spin & Delve — GreatColtini Industries"
+>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/projects/spin-and-delve/">Spin & Delve</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Privacy policy</span>
+  </nav>
+  <header class="page-title">
+    <h1>Spin & Delve: privacy policy</h1>
+    <p>Effective December 24, 2026</p>
+  </header>
+  <article class="prose legal-page">
+    <Content />
+  </article>
+</Layout>

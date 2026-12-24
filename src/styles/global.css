@@ -1425,6 +1425,28 @@ main:focus {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.legal-page {
+  padding-bottom: 72px;
+}
+.legal-page li {
+  font-size: 19px;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+.legal-page table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+}
+.legal-page th,
+.legal-page td {
+  border-bottom: 1px solid currentColor;
+  padding: 12px 16px 12px 0;
+  text-align: left;
+  vertical-align: top;
+  font-size: 17px;
+  line-height: 1.5;
+}
 .trailer {
   background: #171817;
   color: #fafaf7;
