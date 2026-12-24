@@ -401,6 +401,20 @@
     "handle": "greatcoltiniinc.bsky.social",
     "posts": [
       {
+        "id": "bsky-3n5fmez2vks2r",
+        "date": "2026-12-24T07:59:23.968Z",
+        "title": "Spin & Delve Wrapped: your nemesis was a chest.",
+        "summary": "store.steampowered.com/app/5693580/",
+        "text": "Spin & Delve Wrapped: your nemesis was a chest. store.steampowered.com/app/5693580/ #idle #incremental #wrapped",
+        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n5fmez2vks2r",
+        "media": {
+          "kind": "video",
+          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n5fmez2vks2r",
+          "alt": "",
+          "image": "bsky-3n5fmez2vks2r.jpg"
+        }
+      },
+      {
         "id": "bsky-3n5d5loa5wk2h",
         "date": "2026-12-23T08:29:21.883Z",
         "title": "Seven crits in a row to finish the boss.",
@@ -553,20 +567,6 @@
           "alt": "A tower defense game 82 days apart. July 9: a flat 2D prototype with a brown path and simple sprites. Today: a 3D floating island rises from the clouds, a card draft picks enemy waves, and towers fire lightning and cannons across four battlefields in sun and rain. A Goblin King boss marches between purple portals under fire, then the Kingdom TD logo appears.",
           "image": "bsky-3mwphy3qu7k2a.jpg"
         }
-      },
-      {
-        "id": "bsky-3mut64zfty22a",
-        "date": "2026-09-06T04:34:55.193Z",
-        "title": "I've always loved main menus where you can see stuff going on - and I've gotta say I'm pretty happy…",
-        "summary": "Take a look below, and tell me what you think!",
-        "text": "I've always loved main menus where you can see stuff going on - and I've gotta say I'm pretty happy with how KingdomTD: Draft Your Demise's main menu turned out! Take a look below, and tell me what you think! #gamedev #indiedev #towerdefense",
-        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mut64zfty22a",
-        "media": {
-          "kind": "video",
-          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mut64zfty22a",
-          "alt": "",
-          "image": "bsky-3mut64zfty22a.jpg"
-        }
       }
     ]
   },
@@ -576,9 +576,9 @@
     "solo": {
       "tier": "MASTER",
       "division": 1,
-      "lp": 733,
-      "wins": 469,
-      "losses": 432
+      "lp": 788,
+      "wins": 472,
+      "losses": 433
     },
     "peak": {
       "tier": "MASTER",
@@ -770,6 +770,12 @@
         "tier": "MASTER",
         "division": 1,
         "lp": 733
+      },
+      {
+        "date": "2026-12-24",
+        "tier": "MASTER",
+        "division": 1,
+        "lp": 788
       }
     ]
   }
