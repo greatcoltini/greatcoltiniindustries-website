@@ -576,8 +576,8 @@
     "solo": {
       "tier": "MASTER",
       "division": 1,
-      "lp": 788,
-      "wins": 472,
+      "lp": 846,
+      "wins": 474,
       "losses": 433
     },
     "peak": {
@@ -586,9 +586,9 @@
       "lp": 919
     },
     "cutoffs": {
-      "date": "2026-12-24",
-      "grandmaster": 1429,
-      "challenger": 2069
+      "date": "2026-12-25",
+      "grandmaster": 1421,
+      "challenger": 2065
     },
     "history": [
       {
@@ -776,6 +776,12 @@
         "tier": "MASTER",
         "division": 1,
         "lp": 788
+      },
+      {
+        "date": "2026-12-25",
+        "tier": "MASTER",
+        "division": 1,
+        "lp": 846
       }
     ]
   }
