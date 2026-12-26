@@ -401,6 +401,20 @@
     "handle": "greatcoltiniinc.bsky.social",
     "posts": [
       {
+        "id": "bsky-3n5k7vga23k2h",
+        "date": "2026-12-26T03:59:14.681Z",
+        "title": "Same bosses, early game vs late game.",
+        "summary": "store.steampowered.com/app/5693580/",
+        "text": "Same bosses, early game vs late game. store.steampowered.com/app/5693580/ #idle #incremental #roguelike",
+        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n5k7vga23k2h",
+        "media": {
+          "kind": "video",
+          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n5k7vga23k2h",
+          "alt": "",
+          "image": "bsky-3n5k7vga23k2h.jpg"
+        }
+      },
+      {
         "id": "bsky-3n5gokjtwws27",
         "date": "2026-12-24T18:10:56.559Z",
         "title": "What if Slotbound was an idle dungeon delver?",
@@ -552,20 +566,6 @@
           "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n4pvkt2kes23",
           "alt": "",
           "image": "bsky-3n4pvkt2kes23.jpg"
-        }
-      },
-      {
-        "id": "bsky-3mx5rc2szak2b",
-        "date": "2026-10-05T20:34:46.179Z",
-        "title": "Big fan of Survivorslikes?",
-        "summary": "Now is the perfect time to jump into Lone Survivors - the Game Juice update just dropped and it's 30% off!",
-        "text": "Big fan of Survivorslikes? Now is the perfect time to jump into Lone Survivors - the Game Juice update just dropped and it's 30% off! FEATURING: MORE JUICE! (no real juice included...) Check it out here, store.steampowered.com/app/3629280/... #indiegames #gamedev #godot",
-        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mx5rc2szak2b",
-        "media": {
-          "kind": "video",
-          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3mx5rc2szak2b",
-          "alt": "",
-          "image": "bsky-3mx5rc2szak2b.jpg"
         }
       }
     ]
