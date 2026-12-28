@@ -576,14 +576,14 @@
     "solo": {
       "tier": "MASTER",
       "division": 1,
-      "lp": 1006,
-      "wins": 484,
-      "losses": 439
+      "lp": 1032,
+      "wins": 485,
+      "losses": 440
     },
     "peak": {
       "tier": "MASTER",
       "division": 1,
-      "lp": 1006
+      "lp": 1032
     },
     "cutoffs": {
       "date": "2026-12-28",
@@ -794,6 +794,12 @@
         "tier": "MASTER",
         "division": 1,
         "lp": 1006
+      },
+      {
+        "date": "2026-12-28",
+        "tier": "MASTER",
+        "division": 1,
+        "lp": 1032
       }
     ]
   }
