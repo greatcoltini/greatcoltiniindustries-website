@@ -401,6 +401,20 @@
     "handle": "greatcoltiniinc.bsky.social",
     "posts": [
       {
+        "id": "bsky-3n5sytn42gs2v",
+        "date": "2026-12-29T15:46:56.239Z",
+        "title": "Ledoudoux2 played two hours of Spin & Delve on his channel, in French!",
+        "summary": "Go say hi if you like indie roguelikes, he's on his way to 1,000 subscribers. 🇫🇷 Merci Ledoudoux2 ! Le jeu est entièrement jouable en français.",
+        "text": "Ledoudoux2 played two hours of Spin & Delve on his channel, in French! Go say hi if you like indie roguelikes, he's on his way to 1,000 subscribers. 🇫🇷 Merci Ledoudoux2 ! Le jeu est entièrement jouable en français. youtu.be/GHw6-dN-hjY",
+        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n5sytn42gs2v",
+        "media": {
+          "kind": "link",
+          "href": "https://youtu.be/GHw6-dN-hjY",
+          "title": "Ma survie dépend d'une MACHINE À SOUS...",
+          "image": "bsky-3n5sytn42gs2v.webp"
+        }
+      },
+      {
         "id": "bsky-3n5k7vga23k2h",
         "date": "2026-12-26T03:59:14.681Z",
         "title": "Same bosses, early game vs late game.",
@@ -552,20 +566,6 @@
           "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n4suo2cio22l",
           "alt": "",
           "image": "bsky-3n4suo2cio22l.jpg"
-        }
-      },
-      {
-        "id": "bsky-3n4pvkt2kes23",
-        "date": "2026-12-15T16:45:08.423Z",
-        "title": "I've been making an idle dungeon crawler that runs at the edge of your screen while you work.",
-        "summary": "A slot machine picks the gear. The hero goes down alone. The demo is out today, free: store.steampowered.com/app/5693580/",
-        "text": "I've been making an idle dungeon crawler that runs at the edge of your screen while you work. A slot machine picks the gear. The hero goes down alone. The demo is out today, free: store.steampowered.com/app/5693580/ (slight deviation from KingdomTD) #trailertuesday #idlegames #incremental",
-        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n4pvkt2kes23",
-        "media": {
-          "kind": "video",
-          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n4pvkt2kes23",
-          "alt": "",
-          "image": "bsky-3n4pvkt2kes23.jpg"
         }
       }
     ]
