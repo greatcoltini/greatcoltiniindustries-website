@@ -401,6 +401,20 @@
     "handle": "greatcoltiniinc.bsky.social",
     "posts": [
       {
+        "id": "bsky-3n5vz4uzygc2z",
+        "date": "2026-12-30T20:30:05.751Z",
+        "title": "A slot machine let me defeat the moon.",
+        "summary": "Nobody mentioned the legs. store.steampowered.com/app/5693580/",
+        "text": "A slot machine let me defeat the moon. Nobody mentioned the legs. store.steampowered.com/app/5693580/ #idle #incremental #roguelike",
+        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n5vz4uzygc2z",
+        "media": {
+          "kind": "video",
+          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n5vz4uzygc2z",
+          "alt": "",
+          "image": "bsky-3n5vz4uzygc2z.jpg"
+        }
+      },
+      {
         "id": "bsky-3n5sytn42gs2v",
         "date": "2026-12-29T15:46:56.239Z",
         "title": "Ledoudoux2 played two hours of Spin & Delve on his channel, in French!",
@@ -552,20 +566,6 @@
           "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n4v5udazuc2d",
           "alt": "",
           "image": "bsky-3n4v5udazuc2d.jpg"
-        }
-      },
-      {
-        "id": "bsky-3n4suo2cio22l",
-        "date": "2026-12-16T21:07:02.160Z",
-        "title": "AI is doing your work anyway, so why not watch your hero grind in Spin & Delve?",
-        "summary": "store.steampowered.com/app/5693580/",
-        "text": "AI is doing your work anyway, so why not watch your hero grind in Spin & Delve? store.steampowered.com/app/5693580/",
-        "url": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n4suo2cio22l",
-        "media": {
-          "kind": "video",
-          "href": "https://bsky.app/profile/did:plc:u4hg37hskhzvj67ni33dbdrr/post/3n4suo2cio22l",
-          "alt": "",
-          "image": "bsky-3n4suo2cio22l.jpg"
         }
       }
     ]
